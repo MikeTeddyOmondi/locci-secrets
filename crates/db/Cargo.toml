@@ -1,0 +1,19 @@
+[package]
+name        = "locci-secrets-db"
+description = "SQLx repository implementations (Postgres)"
+version.workspace   = true
+edition.workspace   = true
+authors.workspace   = true
+license.workspace   = true
+
+[dependencies]
+locci-secrets-core  = { path = "../core" }
+sqlx                = { workspace = true }
+serde               = { workspace = true }
+uuid                = { workspace = true }
+chrono              = { workspace = true }
+thiserror           = { workspace = true }
+tokio               = { workspace = true }
+async-trait         = "0.1"
+tracing             = { workspace = true }
+anyhow              = { workspace = true }

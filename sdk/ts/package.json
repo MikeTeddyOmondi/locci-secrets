@@ -1,0 +1,40 @@
+{
+  "name": "@locci/secrets",
+  "version": "0.1.0",
+  "description": "Locci Secrets TypeScript SDK — runtime secret injection, no .env files",
+  "license": "Apache-2.0",
+  "author": "Locci Cloud <engineering@locci.cloud>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/locci-cloud/locci-secrets"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "check": "tsc --project tsconfig.examples.json --noEmit",
+    "example:inject": "tsx examples/inject.ts",
+    "example:bundle": "tsx examples/bundle.ts",
+    "example:manage": "tsx examples/manage.ts",
+    "example:service": "tsx examples/node-service.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsdown": "^0.12.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.0"
+  }
+}

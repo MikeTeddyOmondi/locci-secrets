@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: locci-secrets-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       locci_secrets
+      POSTGRES_USER:     locci
+      POSTGRES_PASSWORD: ${LOCCI_SECRETS_DB_PASSWORD:-locci_dev_password}
+    ports:
+      - "5432:5432"
+    networks:
+      - locci-secrets-network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations/001_init.pg.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U locci -d locci_secrets"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    name: locci-secrets-data
+
+networks:
+  locci-secrets-network:
+    name: locci-secrets-network

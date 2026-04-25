@@ -1,0 +1,16 @@
+[package]
+name        = "locci-secrets-core"
+description = "Core models, traits and errors for Locci Secrets"
+version.workspace   = true
+edition.workspace   = true
+authors.workspace   = true
+license.workspace   = true
+
+[dependencies]
+serde       = { workspace = true }
+serde_json  = { workspace = true }
+thiserror   = { workspace = true }
+uuid        = { workspace = true }
+chrono      = { workspace = true }
+
+async-trait = "0.1"

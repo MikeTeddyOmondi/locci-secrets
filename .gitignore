@@ -1,0 +1,50 @@
+# ── Rust ──────────────────────────────────────────────────────────────────────
+/target/
+**/*.rs.bk
+Cargo.lock          # keep for binaries, remove this line if publishing a library
+
+# SQLx offline query cache
+# .sqlx/
+
+# ── Secrets / environment ─────────────────────────────────────────────────────
+.env
+.env.*
+*.env
+!.env.example
+secrets.db
+locci-secrets.db
+*.db-shm
+*.db-wal
+
+# Master key — never commit this
+master.key
+*.key
+
+# ── Node / TypeScript SDK ─────────────────────────────────────────────────────
+node_modules/
+sdk/ts/dist/
+sdk/ts/.turbo/
+*.tsbuildinfo
+
+# ── Editor / OS ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Build artifacts ───────────────────────────────────────────────────────────
+dist/
+build/
+out/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Test coverage ─────────────────────────────────────────────────────────────
+lcov.info
+coverage/
+tarpaulin-report.html

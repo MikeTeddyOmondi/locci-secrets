@@ -1,0 +1,29 @@
+[package]
+name = "locci-secrets-http"
+description = "Axum HTTP server for Locci Secrets"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+locci-secrets-core = { path = "../core" }
+locci-secrets-db = { path = "../db" }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+aes-gcm = { workspace = true }
+argon2 = { workspace = true }
+base64 = { workspace = true }
+rand = { workspace = true }
+async-trait = "0.1"
+hkdf = { workspace = true }
+sha2 = { workspace = true }

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locci Secrets</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="brand">
+        <span class="brand-icon">🔐</span>
+        <span class="brand-name">Locci Secrets</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-view="projects">Projects</button>
+        <button class="nav-btn" data-view="secrets" id="nav-secrets" disabled>Secrets</button>
+        <button class="nav-btn" data-view="tokens" id="nav-tokens" disabled>Tokens</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="server-url-wrap">
+          <label>Server</label>
+          <input id="server-url" type="text" value="http://localhost:4000" />
+        </div>
+        <div class="token-wrap">
+          <label>Token</label>
+          <input id="admin-token" type="password" placeholder="lsk_..." />
+        </div>
+        <button id="connect-btn" class="btn btn-primary">Connect</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main id="main">
+
+      <!-- Projects view -->
+      <section id="view-projects" class="view active">
+        <div class="view-header">
+          <h1>Projects</h1>
+          <button class="btn btn-primary" id="new-project-btn">+ New Project</button>
+        </div>
+        <div id="projects-list" class="card-grid"></div>
+      </section>
+
+      <!-- Secrets view -->
+      <section id="view-secrets" class="view">
+        <div class="view-header">
+          <div>
+            <h1 id="secrets-title">Secrets</h1>
+            <div class="env-tabs" id="env-tabs"></div>
+          </div>
+          <button class="btn btn-primary" id="new-secret-btn">+ New Secret</button>
+        </div>
+        <div id="secrets-table-wrap">
+          <table id="secrets-table">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Kind</th>
+                <th>Comment</th>
+                <th>Updated</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="secrets-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Tokens view -->
+      <section id="view-tokens" class="view">
+        <div class="view-header">
+          <h1>API Tokens</h1>
+          <button class="btn btn-primary" id="new-token-btn">+ New Token</button>
+        </div>
+        <div id="tokens-list" class="card-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <div id="modal-header">
+        <h2 id="modal-title">Dialog</h2>
+        <button id="modal-close">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
