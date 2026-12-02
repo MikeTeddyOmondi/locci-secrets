@@ -104,3 +104,18 @@ pub fn generate_token() -> (String, String) {
 
     (raw, lookup_key)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Issue #1: create hashes the full raw token, and auth verifies the full bearer string.
+    #[test]
+    fn full_token_roundtrips_through_hash_and_verify() {
+        let (raw, lookup_key) = generate_token();
+        assert_eq!(&raw[4..12], lookup_key);
+        let hash = hash_token(&raw).unwrap();
+        assert!(verify_token(&raw, &hash));
+        assert!(!verify_token(&raw[12..], &hash), "secret part alone must not verify");
+    }
+}
