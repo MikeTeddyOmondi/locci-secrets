@@ -1,5 +1,5 @@
 use async_trait::async_trait;
-use chrono::Utc;
+use chrono::{SubsecRound, Utc};
 use sqlx::PgPool;
 use uuid::Uuid;
 
@@ -241,17 +241,24 @@ impl ApiTokenRepository for PgApiTokenRepository {
         lookup_key: String,
     ) -> Result<ApiToken> {
         let id = Uuid::new_v4();
-        let now = Utc::now();
+        // Postgres keeps microseconds; match it so the returned token equals the stored row.
+        let now = Utc::now().trunc_subsecs(6);
         sqlx::query!(
             "INSERT INTO api_tokens (id,project_id,name,token_hash,lookup_key,environment,created_at,expires_at)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8)",
             id, input.project_id, input.name, hash, lookup_key, input.environment, now, input.expires_at
         ).execute(&self.pool).await.map_err(db_err)?;
-        self.list(input.project_id)
-            .await?
-            .into_iter()
-            .find(|t| t.id == id)
-            .ok_or_else(|| SecretsError::NotFound("token not found after insert".into()))
+        // Every column is known here, so no need to read the row back.
+        Ok(ApiToken {
+            id,
+            project_id: input.project_id,
+            name: input.name,
+            token_hash: hash,
+            lookup_key,
+            environment: input.environment,
+            created_at: now,
+            expires_at: input.expires_at,
+        })
     }
 
     async fn delete(&self, id: Uuid) -> Result<()> {
